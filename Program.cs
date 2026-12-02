@@ -105,3 +105,14 @@ List<string> BuildReport(List<int> scores, int skipped)
 
     return report;
 }
+
+//Вариант 1
+void SaveValidScores(string path, List<int> scores)
+{
+    List<string> lines = new List<string>();
+    foreach (int score in scores)
+    {
+        lines.Add(score.ToString());
+    }
+    File.WriteAllLines(path, lines, Encoding.UTF8);
+}
